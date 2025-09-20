@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:id="root" fx:controller="com.example.library.HelloController" stylesheets="@style.css">
+
+
+   <VBox alignment="CENTER" spacing="20"
+         AnchorPane.topAnchor="40" AnchorPane.bottomAnchor="40"
+         AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40">
+
+
+        <Label text="📚 Biblioteca Virtuală - Abonat" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+
+        <TableView fx:id="tableView" prefHeight="200" prefWidth="300" style="-fx-padding: 0 20 0 20;">
+            <columns>
+
+                <TableColumn fx:id="codeColumn" text="Cod" />
+                <TableColumn fx:id="titleColumn" text="Titlu" />
+                <TableColumn fx:id="authorColumn" text="Autor" />
+                <TableColumn fx:id="statusColumn" text="Status" />
+            </columns>
+        </TableView>
+
+
+        <Button text="Împrumută Carte" onAction="#handleBorrowBook" styleClass="button" style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+
+
+        <Label text="Cărțile tale împrumutate" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0; -fx-text-fill: white;"/>
+        <TableView fx:id="borrowedBooksTable" prefHeight="150" prefWidth="300" style="-fx-padding: 0 20 0 20;">
+            <columns>
+                <TableColumn fx:id="loanCodeColumn" text="Cod Împrumut"/>
+                <TableColumn fx:id="bookCodeColumn" text="Cod Carte"/>
+                <TableColumn fx:id="subscriberCodeColumn" text="Cod Abonat"/>
+                <TableColumn fx:id="loanDateColumn" text="Data Împrumut"/>
+            </columns>
+        </TableView>
+
+
+        <Button text="Înapoi la Login" onAction="#switchToLogin" styleClass="button" style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+    </VBox>
+</AnchorPane>

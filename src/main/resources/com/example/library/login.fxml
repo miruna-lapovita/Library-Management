@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:id="root" fx:controller="com.example.library.HelloController" stylesheets="@style.css">
+
+    <VBox alignment="CENTER" spacing="20"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <VBox alignment="CENTER" spacing="15"
+              style="-fx-background-color: #e0f0ff;
+                     -fx-background-radius: 10;
+                     -fx-padding: 20;
+                     -fx-border-color: #c0d9f5;
+                     -fx-border-radius: 10;
+                     -fx-max-width: 300;">
+
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="📚 Biblioteca Virtuală"
+                       styleClass="title"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+                <!-- Autentificare Abonat -->
+                <TextField fx:id="loginNameField" promptText="Nume utilizator" maxWidth="150"/>
+                <PasswordField fx:id="loginPasswordField" promptText="Parolă" maxWidth="150"/>
+                <Button text="Autentificare Abonat"
+                        onAction="#handleLogin"
+                        styleClass="button"
+                        style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+                <Label fx:id="loginErrorLabel" textFill="red" />
+
+                <!-- Autentificare Bibliotecar (la fel ca pentru abonat) -->
+                <TextField fx:id="librarianNameField" promptText="Nume bibliotecar" maxWidth="150"/>
+                <PasswordField fx:id="librarianPasswordField" promptText="Parolă bibliotecar" maxWidth="150"/>
+                <Button text="Autentificare Bibliotecar"
+                        onAction="#handleLibrarianLogin"
+                        styleClass="button"
+                        style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+                <Label fx:id="librarianErrorLabel" textFill="red" />
+
+                <Button text="Înregistrare Abonat"
+                        onAction="#handleShowRegisterForm"
+                        styleClass="button"
+                        style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+            </VBox>
+
+            <!-- Formular de înregistrare -->
+            <VBox fx:id="registerForm"
+                  spacing="6"
+                  alignment="CENTER"
+                  visible="false"
+                  style="-fx-border-color: #ccc;
+                         -fx-padding: 8;
+                         -fx-background-color: #f9f9f9;
+                         -fx-background-radius: 6;
+                         -fx-pref-width: 180;">
+
+                <Label text="Înregistrare"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 0 0 6 0;" />
+                <TextField fx:id="cnpField" promptText="CNP" maxWidth="150" />
+                <TextField fx:id="nameField" promptText="Nume" maxWidth="150" />
+                <TextField fx:id="addressField" promptText="Adresă" maxWidth="150" />
+                <TextField fx:id="phoneField" promptText="Telefon" maxWidth="150" />
+                <PasswordField fx:id="passwordField" promptText="Parolă" maxWidth="150" />
+                <Button text="Trimite"
+                        onAction="#handleRegister"
+                        styleClass="button"
+                        style="-fx-pref-width: 150px; -fx-font-size: 11px; -fx-padding: 4 0 4 0;" />
+            </VBox>
+
+        </VBox>
+    </VBox>
+
+</AnchorPane>

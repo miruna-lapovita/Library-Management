@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<!--<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.library.HelloController" stylesheets="@style.css">-->
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:id="root" fx:controller="com.example.library.HelloController" stylesheets="@style.css">
+    <VBox alignment="CENTER" spacing="20" AnchorPane.topAnchor="40" AnchorPane.bottomAnchor="40" AnchorPane.leftAnchor="40" AnchorPane.rightAnchor="40">
+
+        <!-- Titlu -->
+        <Label text="📚 Biblioteca Virtuală - Bibliotecar" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;" />
+
+        <!-- Tabelul cu cărți -->
+        <TableView fx:id="tableBooks" prefHeight="300" prefWidth="500" style="-fx-padding: 0 20 0 20;">
+            <columns>
+                <TableColumn text="ID" fx:id="codeColumn"/>
+                <TableColumn text="Titlu" fx:id="titleColumn"/>
+                <TableColumn text="Autor" fx:id="authorColumn"/>
+                <TableColumn text="Status" fx:id="statusColumn"/>
+            </columns>
+        </TableView>
+
+        <!-- Butoane pentru managementul cărților -->
+        <Button text="Adaugă Carte" onAction="#handleAddBook" style="-fx-font-size: 14px; -fx-pref-width: 200px;"/>
+        <Button text="Șterge Carte" onAction="#handleDeleteBook" style="-fx-font-size: 14px; -fx-pref-width: 200px;"/>
+        <Button text="Actualizează Carte" onAction="#handleUpdateBook" style="-fx-font-size: 14px; -fx-pref-width: 200px;"/>
+        <Button text="Restituire" onAction="#handleReturnBook" style="-fx-font-size: 14px; -fx-pref-width: 200px;"/>
+
+        <!-- Tabelul cu cărțile restituite -->
+        <Label text="Cărțile Restituite" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 10 0; -fx-text-fill: white;"/>
+        <TableView fx:id="tableReturnedBooks" prefHeight="150" prefWidth="500" style="-fx-padding: 0 20 0 20;">
+            <columns>
+                <TableColumn fx:id="returnCodeColumn" text="Cod Return" prefWidth="100"/>
+                <TableColumn fx:id="returnBookTitleColumn" text="Titlu Carte" prefWidth="200"/>
+                <TableColumn fx:id="returnSubscriberColumn" text="Abonat" prefWidth="150"/>
+                <TableColumn fx:id="returnDateColumn" text="Data Return" prefWidth="150"/>
+                <TableColumn fx:id="returnLibrarianColumn" text="Bibliotecar" prefWidth="150"/>
+            </columns>
+        </TableView>
+        <Button text="Înapoi la Login" onAction="#switchToLogin" styleClass="button" style="-fx-font-size: 13px; -fx-pref-width: 160px;" />
+
+    </VBox>
+</AnchorPane>

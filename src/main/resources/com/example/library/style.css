@@ -1,0 +1,40 @@
+
+#root {
+    -fx-background-image: url("library.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+
+.background {
+    -fx-background-color: #f3f6fd;
+    -fx-padding: 20;
+}
+
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-text-fill: #34495e;
+}
+
+.button {
+    -fx-background-color: #4a90e2;
+    -fx-text-fill: white;
+    -fx-padding: 8 16 8 16;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+}
+
+.footer {
+    -fx-padding: 10;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 12px;
+}
